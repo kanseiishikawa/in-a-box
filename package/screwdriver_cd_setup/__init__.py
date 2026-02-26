@@ -22,7 +22,7 @@ DOCKER_TEMPLATE = '''
 version: '2'
 services:
     api:
-        image: screwdrivercd/screwdriver:stable
+        image: screwdrivercd/screwdriver:latest
         ports:
             - 9001:80
         volumes:
@@ -53,7 +53,7 @@ services:
             SECRET_JWT_PRIVATE_KEY: |${private_key}
             SECRET_JWT_PUBLIC_KEY: |${public_key}
     ui:
-        image: screwdrivercd/ui:stable
+        image: screwdrivercd/ui:latest
         ports:
             - 9000:80
         environment:
@@ -62,7 +62,7 @@ services:
             AVATAR_HOSTNAME: ${avatar}
 
     store:
-        image: screwdrivercd/store:stable
+        image: screwdrivercd/store:latest
         ports:
             - 9002:80
         environment:
@@ -278,7 +278,7 @@ def main():
     print(
         Template('''
     Just run the following commands to get started!
-      $ docker pull screwdrivercd/launcher:stable
+      $ docker pull screwdrivercd/launcher:latest
       $ docker-compose pull
       $ docker-compose -p screwdriver up -d
       $ open http://${ip}:9000
@@ -286,7 +286,7 @@ def main():
     )
     prompt = get_input('    Would you like to run them now? (y/n) ')
     if prompt.lower() == 'y':
-        call(['docker', 'pull', 'screwdrivercd/launcher:stable'])
+        call(['docker', 'pull', 'screwdrivercd/launcher:latest'])
         call(['docker-compose', 'pull'])
         call(['docker-compose', '-p', 'screwdriver', 'up', '-d'])
         try:
